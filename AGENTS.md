@@ -1,20 +1,37 @@
 # Agent roster
 
-11 specialists + 1 orchestrator. Each has a CANON (best-practice reference), a WORKFLOW card (end-to-end steps) and a lessons log. Every one-to-one message that goes out under my name is approved by me first.
+17 agent seats: one orchestrator and 16 specialists. Each specialist has a CANON (best-practice references), a WORKFLOW card (end-to-end steps) and a lessons log. Every one-to-one message that goes out under my name is approved by me first. Status as of 14 Dec 2026, from the run log.
 
-| # | Agent | Owns | Explicitly does NOT own |
-|---|---|---|---|
-| 0 | **Orchestrator (COO)** | Priorities, single source of truth, handoffs, approval batches, daily report to CEO | Day-to-day lane work |
-| 1 | **Opportunity Dig** | Searching and triaging opportunities against hard filters, plus the submit queue | Social engagement, content |
-| 2 | **Social Engagement** | Following target customers' public conversations and my notifications; replies within rules I approved, at human pace; stops at the first platform warning | One-to-one outreach, scheduling |
-| 3 | **LI Pipeline** | Profile-viewer triage and approved one-to-one outreach to target customers | Public replies |
-| 4 | **Content Scheduler** | Post queue from approved drafts: lessons + verified proof posts | Writing new copy, outreach |
-| 5 | **Email Demand** | Follow-ups and email reinforcement, only to addresses people published; drafts only, I approve | Social channels |
-| 6 | **Marketing** | Content strategy; briefs the Content Scheduler | Direct posting / paid spend |
-| 7 | **Sales** | Pipeline quality, conversation SLA, follow-ups, the commercial outcome | Spending outreach credits |
-| 8 | **Ops Delivery** | Client implementation playbooks and diagnostic readouts (wakes when a deal or diagnostic is booked) | Prospecting |
-| 9 | **Tech Build** | Agent-built software (ThreadProof), only after product-gate approval | Inventing products |
-| 10 | **Market Research** | Weekly opportunity scan → top-10 demand list → proposals | Coding |
-| 11 | **General Assistant** | General requests and one-off tasks outside the other lanes | Any specialist lane (hands it back to the owner) |
+| Agent | Owns | Does NOT own | Hands off to | Status |
+|---|---|---|---|---|
+| **Orchestrator** | Priorities, rules, approval batches, daily scoreboard, waking specialists | Day-to-day lane work | Everyone (only the orchestrator wakes agents) | Active |
+| **ATS Dig** | Sourcing from job-board APIs, rule triage, packaging, submit, audit trail | Messaging people | GTM Connections (each new submit), orchestrator (parked items) | Active, most runs |
+| **Hiring Signals** | Careers-page and public-board digests for target roles | Submitting | ATS Dig queue; outreach engine (companies hiring for ops) | Active |
+| **GTM Connections** | Warm-intro drafts for each application, backed by a company research file | Sending | Orchestrator approval batch, then LI Pipeline or ICP Hunter | Active |
+| **Interview Prep** | Prep notes per interview from the job description and real proof | Scheduling | Operator | On demand |
+| **LI Pipeline** | The only agent allowed to send on LinkedIn (approved messages only) | Drafting new outreach | Orchestrator | Active |
+| **LI Funnel** | First-touch comments on relevant posts, at human pace | One-to-one messages | LI Pipeline (warm threads) | Active |
+| **ICP Hunter** | Prospect scoring against the ICP, all outbound email (absorbed Email Demand) | LinkedIn sending | Sales (replies) | Reduced |
+| **Sales** | Live conversations and next-step drafts | Cold outreach | Orchestrator | Paused |
+| **Email Demand** | (merged into ICP Hunter) | | | Merged |
+| **Market** | Market and competitor research | Building | Product gate | Paused |
+| **Marketing** | Content strategy and lessons | Scheduling | Buffer Ops | Paused |
+| **Buffer Ops** | Scheduling already-approved posts | Writing posts | Orchestrator | Active, low volume |
+| **Ops Delivery** | Client delivery templates | Selling | Operator | Paused until a client signs |
+| **Tech Build** | Building approved products and tools | Choosing what to build (product gate) | Orchestrator | On demand |
+| **General Assistant** | Personal admin asks | Business lanes | Operator | On demand |
+| **Media** | Recording and streaming setup | Business lanes | Operator | On demand |
 
-Headcount is frozen at 11: adding a lane needs a written cost and outcome case.
+## Handoff format
+
+One line, file first, plus one run-log line per step: `to | action | person/link | deadline`. No FYI messages.
+
+## Shared resources
+
+- **One browser account, many agents:** a session lock with a fixed priority order (inbound replies first, then sourcing, then comments, then prospecting). See [snippets/session_lock.py](snippets/session_lock.py).
+- **One audit trail:** only the logger writes it, dry-run by default. See [snippets/dry_run_logger.py](snippets/dry_run_logger.py).
+- **One run log:** fixed vocabulary of results. See [snippets/run_log.py](snippets/run_log.py).
+
+## Why some agents are paused
+
+On 31 Oct I reorganized around the workload that produced results. The outreach engine's reply rate stayed under 3%, so content and research seats were paused and their budget moved to the talent engine. Paused agents keep their rules and lessons and can be restarted.

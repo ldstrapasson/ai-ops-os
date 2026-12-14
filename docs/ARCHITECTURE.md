@@ -4,54 +4,64 @@
 
 | Layer | What it is | Why |
 |---|---|---|
-| **Governance** | Locked SOP files (40+), org chart, decision rights, product gate, human-blocker SLA | Agents read the rules from files instead of remembering them |
-| **Agents** | 11 specialists + orchestrator on a hosted agent platform | Clear ownership: one lane per agent |
-| **Approvals** | Drafts wait in an `awaiting_yes` state; the CEO approves in chat, batched twice a day | A human decides every outbound message |
-| **Schedules** | Weekday routines inside a fixed work window (07:35–17:52 local) | Predictable cost, no 3am surprises |
-| **State** | Queue board + scoreboard + run log (one line per scheduled run) + lane logs, as plain files | Diffable, auditable, nothing hidden in chat history |
-| **Tools** | Python scripts, email/calendar connectors, a browser workspace used under human approval | Preparing the work |
-| **Learning** | Lessons logs, weekly retro, blameless postmortems → promoted into locked SOPs | The system improves weekly |
+| **Governance** | Locked rule files (280+ including department cards), decision rights, product gate, human-blocker SLA | Agents read rules from files instead of remembering them |
+| **Agents** | Orchestrator + specialists on a hosted agent platform, each with scheduled routines | One lane per agent |
+| **Gates (deterministic code)** | Triage rules, dedupe, session lock, daily budget, stop files, warning detection, coverage and PDF checks | Rules that must never be wrong are code and tested, not prompts |
+| **Approvals** | Drafts wait in an awaiting_yes state; the operator approves in chat | A human decides every outbound message |
+| **State** | Audit trail, never-requeue list, run log, queue board, scoreboards, lessons logs, as plain files | Diffable, auditable |
+| **Tools** | A stable Python CLI used by every agent, job-board API clients, browser automation, connectors | Same tested commands everywhere |
 
-## A weekday (illustrative times)
+## How one routine runs
 
 ```mermaid
-gantt
-    dateFormat HH:mm
-    axisFormat %H:%M
-    section Orchestrator
-    Hourly signal pulse (x10)          :08:11, 9h
-    Email daily                        :08:58, 20m
-    Pipeline pass                      :09:05, 30m
-    Approval batch (CEO)               :09:15, 15m
-    Pipeline gate (if reply due)       :11:35, 15m
-    EOD scoreboard + audit + approvals :17:35, 17m
-    section Specialists
-    Engagement sessions, human pace    :07:48, 5h
-    Pipeline delta pass                :13:28, 20m
-    Opportunity session                :14:35, 60m
+sequenceDiagram
+    participant S as Scheduler
+    participant A as Agent (LLM)
+    participant C as Stable CLI (Python)
+    participant X as External system
+    participant H as Operator
+    S->>A: routine fires
+    A->>C: precheck
+    C-->>A: exit 20 (nothing new) -> end silently
+    C-->>A: exit 0 -> proceed
+    A->>C: budget gate / session lock
+    C-->>A: GO or STOP (stop file, warning, low memory, busy)
+    A->>X: read (APIs, inbox, pages)
+    A->>A: judgment: read JD, decide, write draft
+    A->>C: triage / coverage / pdf checks
+    alt needs a human (unknown question, login, captcha, outbound message)
+        A->>H: parked item or draft awaiting yes
+    else reversible and inside the lane
+        A->>X: act (e.g. submit form)
+        A->>C: log --commit (single audited writer)
+    end
+    A->>C: runlog add (fixed result vocabulary)
 ```
 
-## Event → action
+## Talent engine data flow
 
 ```mermaid
 flowchart LR
-    E["Event (reply, viewer, trigger, blocker)"] --> Q["Queue board row"]
-    Q --> O{"Orchestrator pulse"}
-    O -->|must act| S["Wake ONE specialist<br/>one-line handoff"]
-    O -->|outbound drafted| A["awaiting_yes<br/>(max 10 open)"]
-    A -->|CEO yes in chat| SEND["Send exactly the approved text"]
-    A -->|no answer| P["Parked"]
-    O -->|needs a human| H["CEO within 15 min"]
-    O -->|platform warning| STOP["Stop all platform activity<br/>until CEO review"]
-    O -->|nothing new| X["End silently"]
-    S --> L["Run log + lessons log"]
-    SEND --> L
+    SRC["Sources<br/>5,857 ATS slugs, 17 extra board families,<br/>LinkedIn (paced), web search, careers pages"] --> DIG["Dig (48 threads)"]
+    DIG --> DEDUPE["Dedupe<br/>never-requeue by URL/job id,<br/>same URL already submitted"]
+    DEDUPE --> TRIAGE["Rule triage<br/>title, geography, remote/hybrid, auth wall,<br/>agency, language, salary floor, level"]
+    TRIAGE -->|SKIP code| AUDIT[("Audit trail")]
+    TRIAGE -->|PARK reason| HUMAN["Operator queue"]
+    TRIAGE -->|APPLY| PKG["Package<br/>LLM tailors document, coverage >= 80%,<br/>PDF overflow check"]
+    PKG --> SUBMIT["Browser submit<br/>one session at a time"]
+    SUBMIT --> AUDIT
+    INBOX["Outcome emails"] --> CLASS["Regex classifier<br/>match to prior submit"] --> AUDIT
+    AUDIT --> EOD["Daily scoreboard"]
 ```
+
+## Schedules
+
+Routines run on fixed cron times in the operator's time zone. Sourcing runs every few hours; the browser engine runs one search term per 30 minutes at human pace; signals twice a day; a status panel once a day on weekdays; an end-of-day scoreboard every evening. Routines with nothing new exit before loading any rules.
 
 ## Design rules
 
-- **Write the rule once.** Superseded SOPs are kept with a banner pointing to the new one, so the change history stays auditable.
-- **Fail closed.** If a required input is missing (a verbatim quote, an evidence URL, a verified address), the item is parked with a reason code. Nothing is guessed.
-- **Score before acting.** Target-customer fit (0–5) × trigger strength (0–5). An item reaches the approval queue only with fit ≥3, trigger ≥3 **and** an evidence URL.
-- **Check the recipient.** Before any approved message is sent, the recipient on screen must match the target, and each message carries an idempotency key so it can never go out twice.
-- **Every number has a date.** Stale data is re-checked on a fixed schedule before use.
+- **Fail closed.** Missing data parks the item; nothing is guessed.
+- **Silent when idle.** No message is sent when there is nothing new.
+- **One writer per file.** The audit trail and the run log each have exactly one writer.
+- **Backups before rule edits.** A copy-only snapshot with a manifest.
+- **Consolidate.** One-off scripts that proved useful were folded into the stable CLI with tests.

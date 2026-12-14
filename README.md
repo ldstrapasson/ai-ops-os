@@ -1,99 +1,75 @@
-# AI Operations OS
+# AI Operations OS: one operator + an AI agent team
 
-**A one-person B2B company run as an operations system: 11 AI specialist agents, one orchestrator, and a human who makes the decisions.**
-Designed, built and operated by [Luccas D. Strapasson](https://www.linkedin.com/in/ldstrapasson) ·
+**An agentic operator, in production.** One person and a team of AI agents running real operations every day: sourcing and matching, outreach, content, and pipeline follow-up. The agents do the volume; the human makes the decisions; every run is logged and measured.
 
-## In 30 seconds
+Designed, built and operated by [Luccas D. Strapasson](https://www.linkedin.com/in/ldstrapasson)
 
-**What it is.** The operating system I built to run a full B2B business on my own: research, pipeline, content, follow-ups and delivery playbooks. Each recurring job has one owner (an AI agent), one written rule and one daily number.
+## The idea in plain English
 
-**What I did.** I designed the org chart, wrote the operating rules, set up the schedules, and run it every day as the COO. I approve every one-to-one message before it goes out under my name. The system drafts and prepares the work; I decide.
+Most teams try AI as a pilot: a demo that works once and dies in the rollout. This system is the opposite. Since August 2026 it has run my own operations daily, on schedules, against numbers I report every evening.
 
-**Outcomes.**
-- **Cost:** the work of roughly a full-time ops hire (an estimated ~210 hours of manual work in ~7 weeks), handled without hiring, inside a fixed compute budget and a fixed work window.
-- **Scale:** 11 specialist lanes run in parallel with clear ownership, coordinated by one orchestrator, with no extra headcount.
-- **Systems:** 40+ locked operating procedures, a shared queue board, a one-line daily scoreboard, and a lessons log per agent that feeds back into the rules every week.
+- **One operator, many agents.** 17 agent seats, each owning one job, coordinated by an orchestrator agent. Agents prepare and execute; I approve anything irreversible or customer-facing.
+- **Production, not pilots.** 2,958 scheduled runs logged since mid-October, each with a fixed result code, a daily scoreboard, and a lessons log that feeds back into the rules.
+- **Measured outcomes.** 18,021 opportunities screened and decided; 91% resolved by written rules with zero human time; only 1.3% needed a human, routed to one queue with a reason code. An estimated ~440 hours of manual work removed in ~16 weeks (assumptions in [docs/METRICS.md](docs/METRICS.md)).
+- **Straight answers.** When a lane did not move its number (outreach reply rate under 3%), I shut it down and moved the capacity to the lane that did.
 
-> This repo is a **redacted proof pack**: architecture, operating rules, SOPs and an illustrative scoreboard. Live data, contact lists, credentials and commercial terms are not included.
+> This repo is a **redacted proof pack**: architecture, operating rules, guardrails, metrics, a reusable framework and small code excerpts. Live data, contacts, credentials, company names and commercial terms are not included.
 
 ---
 
-## For technical reviewers
+## How it works: Discover, Build, Run
 
-| Read this | What you'll find |
+Every lane was rolled out the same way. See [docs/DISCOVER_BUILD_RUN.md](docs/DISCOVER_BUILD_RUN.md).
+
+| Phase | What happens | Example (talent-matching lane) |
+|---|---|---|
+| **Discover** | Find the wedge: the one repetitive task, the data reality, the metric that proves it | Screening openings by hand; data = public job-board APIs; metric = share of openings decided with no human time |
+| **Build** | Ship incrementally inside tools already in use; deterministic gates first, the model for judgment | Rule triage in Python, then LLM reading of the full description, then document tailoring with a coverage check |
+| **Run** | Schedules, run log, daily scoreboard, lessons promoted into rules, kill or scale by the number | 91% of decisions now fully automated; the human queue holds only what code cannot decide |
+
+## Read next
+
+| Topic | Document |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, a weekday schedule, the event → action flow, design rules |
-| [AGENTS.md](AGENTS.md) | The 11 specialists + orchestrator: what each owns and does not own |
-| [sops/](sops/) | Operating rules: decision rights, platform pace, outreach format, handoffs, human-blocker SLA, product gate |
-| [docs/METRICS.md](docs/METRICS.md) | How every number in this README is derived, with assumptions |
-| [docs/SAMPLE_SCOREBOARD.md](docs/SAMPLE_SCOREBOARD.md) | The daily scoreboard format (illustrative values) |
-| [REDACTION_CHECKLIST.md](REDACTION_CHECKLIST.md) | What is checked before anything is published here |
+| Discover, Build, Run per lane, with each lane's wedge metric | [docs/DISCOVER_BUILD_RUN.md](docs/DISCOVER_BUILD_RUN.md) |
+| Functions covered: talent, sales and outreach, marketing, pipeline and account ops | [docs/FUNCTIONS.md](docs/FUNCTIONS.md) |
+| Reusable framework: how to deploy an agent seat in a new function | [docs/FRAMEWORK_NEW_AGENT_SEAT.md](docs/FRAMEWORK_NEW_AGENT_SEAT.md) and [templates/new_agent_seat.md](templates/new_agent_seat.md) |
+| Human-in-the-loop and guardrails that hold | [docs/GUARDRAILS_AND_EVALS.md](docs/GUARDRAILS_AND_EVALS.md) |
+| Security and privacy | [docs/SECURITY_AND_PRIVACY.md](docs/SECURITY_AND_PRIVACY.md) |
+| Knowledge capture: from SOP to locked rule to automated step | [docs/KNOWLEDGE_CAPTURE.md](docs/KNOWLEDGE_CAPTURE.md) |
+| Measuring operator productivity | [docs/OPERATOR_PRODUCTIVITY.md](docs/OPERATOR_PRODUCTIVITY.md) |
+| How this transfers to a client engagement (and where n8n / Make fit) | [docs/CLIENT_ENGAGEMENT.md](docs/CLIENT_ENGAGEMENT.md) |
+| Architecture and the agent roster | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [AGENTS.md](AGENTS.md) |
+| Talent-matching lane end to end | [docs/TALENT_MATCHING.md](docs/TALENT_MATCHING.md) |
+| Metrics and how each number is derived | [docs/METRICS.md](docs/METRICS.md) |
+| Code excerpts (Python, each with a self-check) | [snippets/](snippets/) |
+| Operating rules | [sops/](sops/) |
 
-### Architecture at a glance
+## Architecture at a glance
 
 ```mermaid
 flowchart TD
-    CEO["Luccas (CEO)<br/>priorities + approvals"] --> ORCH["Orchestrator agent (COO)<br/>single source of truth, handoffs, daily report"]
-    ORCH --> GTM
-    ORCH --> GROW
-    ORCH --> BUILD
-    subgraph GTM["Go-to-market"]
-        A1["Social Engagement"]
-        A2["LI Pipeline"]
-        A3["Email Demand"]
-        A4["Sales"]
-    end
-    subgraph GROW["Content & research"]
-        B1["Marketing"]
-        B2["Content Scheduler"]
-        B3["Market Research"]
-    end
-    subgraph BUILD["Delivery, build & support"]
-        C1["Ops Delivery"]
-        C2["Tech Build"]
-        C3["Opportunity Dig"]
-        C4["General Assistant"]
-    end
-    GTM --- BOARD[("Queue board + scoreboard + run log<br/>(shared files)")]
-    GROW --- BOARD
-    BUILD --- BOARD
-    BOARD -. "drafts awaiting yes" .-> CEO
+    OP["Operator<br/>priorities + approvals"] --> ORCH["Orchestrator agent<br/>rules, handoffs, approval batches, scoreboard"]
+    ORCH --> TAL["Talent matching<br/>source, screen, tailor, submit, outcomes"]
+    ORCH --> SAL["Sales and outreach<br/>ICP scoring, drafts, follow-up"]
+    ORCH --> MKT["Marketing and content<br/>first touches, scheduling"]
+    ORCH --> PIP["Pipeline and account ops<br/>warm intros, conversations, follow-ups"]
+    TAL --- GATES{{"Deterministic gates<br/>dedupe, rules, locks, budgets, stop files"}}
+    SAL --- GATES
+    MKT --- GATES
+    PIP --- GATES
+    GATES --- STATE[("Audit trail, run log, queue board,<br/>locked rules, lessons logs")]
+    STATE -. "drafts and parked items awaiting yes" .-> OP
 ```
 
-### Operating rules
+## Stack
 
-1. **Human approval on outbound.** Agents draft; I approve each one-to-one message in chat before it is sent. Routine, low-risk work runs only under standing approvals I set in writing and can withdraw. Silence or a skipped request is a no.
-2. **Decision rights are written down.** Irreversible or reputational decisions are mine, one by one. Reversible work inside a lane is the agent's call. A short list of standing approvals covers routine, pre-approved work. ([sops/DECISION_RIGHTS.md](sops/DECISION_RIGHTS.md))
-3. **Human pace on third-party platforms.** Work is spread through the day like a person would do it, with no bursts. Any platform warning stops all activity until I review it. ([sops/PLATFORM_PACE_AND_WARNINGS.md](sops/PLATFORM_PACE_AND_WARNINGS.md))
-4. **One source of truth per topic.** Every rule lives in one locked file; superseded rules keep a banner pointing to the new one.
-5. **Hierarchy and one-line handoffs.** Specialists report to the orchestrator; only the orchestrator wakes agents. Handoff = `to | action | person/link | deadline`. No FYI messages.
-6. **Measure daily, learn weekly.** One scoreboard line per day; a weekly retro; short blameless postmortems for incidents; lessons promoted into the rules.
-7. **Fail closed.** Missing evidence (a verbatim quote, a source link, a verified address) means the item is parked with a reason code. Nothing is guessed.
-8. **Cost guardrails.** Fixed work window, runs with nothing new end silently, a cap on concurrent heavy sessions, memory checks before heavy runs.
+LLM agents on a hosted agent platform with tool calling and scheduled routines · Python (stable CLI ~7k lines, engines, tests) · REST APIs (Greenhouse, Lever, Ashby, Workable and other public job-board APIs) · email, calendar, drive, sheets and code-hosting connectors · browser automation under human-pace gates · Markdown + CSV as the auditable state layer · built with AI coding agents (Cursor).
 
-### Design choices (and why)
+Related private work (stack and patterns only): Rust backend, Postgres with row-level security, Flutter client; tenant-scoped pgvector retrieval (RAG), an on-device privacy triage gate, and human confirmation before any write.
 
-| Choice | Why |
-|---|---|
-| Markdown + CSV as the state layer | Diffable, auditable, human-readable; nothing hidden in chat history |
-| One lane per agent, explicit "does not own" | Prevents double work and double spend (Brooks: adding agents adds coordination cost) |
-| Orchestrator is file-only where possible | Cheap to run hourly; heavy work stays with the lane owner |
-| Approvals batched twice a day | Keeps me as the decision-maker without becoming the bottleneck |
-| Run log, one line per scheduled run | Missed or failed runs become visible the same day |
-| Product gate before any build | Research proposes, I decide, then Tech builds; agents don't invent products |
+## How I build
 
-### Stack
-
-LLM agents on a hosted agent platform · Python · email and calendar connectors · a browser workspace used under human approval · Markdown + CSV as the source-of-truth layer.
-
-### First agent-built product: ThreadProof
-
-ThreadProof turns real replies in public threads into proof posts. Its **quote gate** means nothing is marked ready without the verbatim reply, so invented social proof is blocked by design.
-
----
-
-## Why it matters for an ops role
-
-The same pattern works inside any scaling company: give each recurring problem one owner, write the rule down once, keep humans on the decisions that matter, measure daily, and systematize before you hire.
+I find the wedge, design the architecture, write the specifications and rules, and build with AI coding agents. I review, test and run everything myself, every day. The agents do most of the typing; the design, the gates and the decisions are mine.
 
 **Built by Luccas D. Strapasson** · [LinkedIn](https://www.linkedin.com/in/ldstrapasson)
