@@ -4,6 +4,8 @@
 
 Designed, built and operated by [Luccas D. Strapasson](https://www.linkedin.com/in/ldstrapasson)
 
+**▶ [Live demo](https://ldstrapasson.github.io/ai-ops-os/)**: a business view for a quick, plain-English tour (with a try-it simulator), and a technical view with the architecture, a step-by-step replay and the guardrails in action.
+
 ## The idea in plain English
 
 Most teams try AI as a pilot: a demo that works once and dies in the rollout. This system is the opposite. Since August 2026 it has run my own operations daily, on schedules, against numbers I report every evening.
