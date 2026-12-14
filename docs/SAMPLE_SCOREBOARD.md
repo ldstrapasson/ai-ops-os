@@ -3,19 +3,17 @@
 > Format is the real one. Values below are **illustrative**, rounded and anonymised. They are not a copy of a live day.
 
 ```
-2026-10-13 | COMMERCIAL: open_conversations=12 offers_in_thread=3 proposals=1 diagnostics_booked=1 | PIPELINE: submits=3 replies=1 interviews=0 queued=0 | BLOCKERS: 1 awaiting_yes=4
+2026-12-10 | TALENT: submits=8 parked=3 skips=140 outcomes(rej=2 int=1) | OUTREACH: paused | FUNNEL: first_touches=0/50 (platform offline) | RUNS: ok=31 failed=1 | BLOCKERS: awaiting_yes=2
 ```
 
 | Field | Meaning | Owner |
 |---|---|---|
-| open_conversations | Live commercial conversations | Sales |
-| offers_in_thread | Approved messages that carried a concrete offer that day | Sales |
-| proposals | Private proposal documents sent after a diagnostic (not messages) | Sales |
-| diagnostics_booked | Diagnostic calls booked | Sales |
-| submits | Opportunity submits done | Opportunity Dig |
-| replies / interviews | Replies and interviews from the opportunity pipeline | Opportunity Dig |
-| queued | Opportunities still queued | Opportunity Dig |
-| blockers | Human blockers open (OTP, password, approval) | Orchestrator |
-| awaiting_yes | Drafts waiting for the CEO's approval (cap 10) | Orchestrator |
+| submits | Applications submitted that day (from the audit trail) | ATS Dig |
+| parked | Items waiting for a human, with reason codes | ATS Dig |
+| skips | Openings rejected by rules | ATS Dig |
+| outcomes | Rejections / interviews matched from the inbox | Orchestrator |
+| first_touches | Valid first-touch comments versus the daily target | LI Funnel |
+| runs | Scheduled runs by result (fixed vocabulary) | All |
+| awaiting_yes | Drafts waiting for my approval | Orchestrator |
 
-**Rules:** the commercial funnel and the opportunity pipeline are never mixed into one number; activity inputs are tracked internally but are not outcomes; every number carries its date.
+Unknown values print as "unknown", never as a guess.
