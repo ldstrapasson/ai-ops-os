@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Operations OS · One person + an AI team, in production</title>
+<meta name="description" content="One operator plus a 17-seat AI agent team running real operations daily, with guardrails, measured outcomes and a reusable framework.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234fd1c5'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' font-family='Arial' font-weight='700' fill='%230b1020'%3EAI%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="in">
+  <div class="brand">AI Operations <span>OS</span></div>
+  <div class="tabs" role="tablist" aria-label="Choose a view"><button type="button" role="tab" id="tab-business" aria-controls="view-business" aria-selected="true">Business view</button><button type="button" role="tab" id="tab-technical" aria-controls="view-technical" aria-selected="false" tabindex="-1">Technical view</button></div>
+  <nav id="technav" aria-label="Sections"><ul>
+    <li><a href="#architecture">Architecture</a></li><li><a href="#replay">Follow one opportunity</a></li>
+    <li><a href="#guardrails">Guardrails</a></li><li><a href="#framework">Framework</a></li><li><a href="#outcomes">Outcomes</a></li>
+  </ul></nav>
+</div></header>
+<main id="main">
+<div id="view-business" role="tabpanel" aria-labelledby="tab-business" tabindex="-1">
+<section class="hero" id="b-top" aria-labelledby="hb-hero">
+  <p class="eyebrow">AI teammates for busy teams</p>
+  <h1 id="hb-hero">One person + an AI team that does the busywork. <em>You stay in control.</em></h1>
+  <p class="lead">The repetitive work that eats your week gets handled by AI teammates: reviewing, sorting, preparing and following up. Anything important waits for a human yes. This is not a pilot. It has run every day since August, and every result is counted.</p>
+  <div class="cta">
+    <a class="btn pri" href="#b-sim">Try it: what would an AI teammate do for you?</a>
+    <a class="btn" href="#b-how">How it works</a>
+  </div>
+  <div class="kpis bk" role="list">
+    <div class="kpi" role="listitem"><b data-count="18021">18,021</b><span>opportunities reviewed and decided</span></div>
+    <div class="kpi" role="listitem"><b data-count="91" data-suffix="%">91%</b><span>handled with zero human time</span></div>
+    <div class="kpi" role="listitem"><b data-count="440" data-prefix="~" data-suffix=" h">~440 h</b><span>of manual work saved in about 16 weeks</span><br><small>estimate</small></div>
+  </div>
+</section>
+
+<section id="b-how" aria-labelledby="hb-how">
+  <p class="eyebrow">How it works</p>
+  <h2 id="hb-how">Three steps, and value in weeks, not quarters</h2>
+  <p class="lead">No big-bang transformation. Start with one task, prove it with one number, then grow.</p>
+  <div class="bsteps">
+    <div class="card bstep"><span class="num">1</span><h3>Discover</h3><p>Find the one task worth automating, and the number that proves it worked. Usually the job your team repeats dozens of times a week.</p></div>
+    <div class="card bstep"><span class="num">2</span><h3>Build</h3><p>Built inside the tools you already use: your email, spreadsheets, CRM or hiring system. No new platform to learn. First value in weeks.</p></div>
+    <div class="card bstep"><span class="num">3</span><h3>Run</h3><p>It runs every day and is measured every day. You approve anything important. If the number does not move, we change it or switch it off.</p></div>
+  </div>
+</section>
+
+<section id="b-sim" aria-labelledby="hb-sim">
+  <p class="eyebrow">Try it</p>
+  <h2 id="hb-sim">What would an AI teammate do for you?</h2>
+  <p class="lead">Describe a task your team does every week, or pick an example. You will see what the AI teammate would handle, where you stay in charge, and roughly how much time it gives back.</p>
+  <div class="sim">
+    <div class="card">
+      <form id="simForm" class="simform" autocomplete="off">
+        <label for="simIn">A task you would like off your plate</label>
+        <div class="simrow"><input id="simIn" type="text" maxlength="160" placeholder="e.g. Screen candidates for a sales role"><button class="btn pri" type="submit">Show me</button></div>
+      </form>
+      <div class="chips" role="group" aria-label="Examples">
+        <button type="button" class="chip">Screen candidates for a sales role</button>
+        <button type="button" class="chip">Follow up with leads</button>
+        <button type="button" class="chip">Prepare a weekly ops report</button>
+        <button type="button" class="chip">Answer customer emails</button>
+        <button type="button" class="chip">Chase unpaid invoices</button>
+        <button type="button" class="chip">Plan our LinkedIn posts</button>
+        <button type="button" class="chip">Check in with key clients</button>
+      </div>
+      <h3 style="margin-top:22px">Your volume</h3>
+      <div class="sliders">
+        <div><label for="simTpw">Tasks per week: <b id="simTpwV">40</b></label><input id="simTpw" type="range" min="1" max="300" value="40"></div>
+        <div><label for="simMin">Minutes each: <b id="simMinV">10</b></label><input id="simMin" type="range" min="1" max="90" value="10"></div>
+      </div>
+      <p class="simnote">Illustrative simulation in your browser; examples are rule-based, not a live AI. Nothing you type is stored or sent.</p>
+    </div>
+    <div class="card simcard" id="simCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="b-safe" aria-labelledby="hb-safe">
+  <p class="eyebrow">Why it is safe</p>
+  <h2 id="hb-safe">Built so nothing important happens without you</h2>
+  <div class="safe">
+    <div class="card"><span class="ic" aria-hidden="true">✋</span><h3>You approve what goes out</h3><p>No email, message or document is sent until a person says yes. No answer means no.</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">⛔</span><h3>It stops itself</h3><p>If a website shows a warning or something looks wrong, it stops straight away and tells you, instead of pushing on.</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">🤔</span><h3>It never guesses</h3><p>When it is unsure or a fact is missing, it sets the case aside for a person. Only 1.3% of cases needed that.</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">📒</span><h3>Everything is logged</h3><p>Every action leaves a record with a clear outcome, so you can always see what happened and why.</p></div>
+  </div>
+</section>
+
+<section id="b-proof" aria-labelledby="hb-proof">
+  <p class="eyebrow">Proof</p>
+  <h2 id="hb-proof">Running in production since August</h2>
+  <div class="proof">
+    <div class="kpi"><b>2,958</b><span>scheduled runs logged since mid-October, each with a recorded result</span></div>
+    <div class="kpi"><b>18,021</b><span>decisions on record, all traceable</span></div>
+    <div class="kpi"><b>1.3%</b><span>of cases needed a person to step in</span></div>
+  </div>
+  <div class="card kill">
+    <div class="big">&lt; 3%</div>
+    <div><h3>We switch off what does not work</h3><p class="note" style="font-size:15px;color:var(--txt);margin:0">One lane, outbound sales outreach, kept a reply rate under 3%. Instead of hiding it, it was shut down and its capacity moved to the lane that was producing results. Discipline means measuring honestly and acting on the number.</p></div>
+  </div>
+</section>
+
+<section id="b-cta" class="closing" aria-labelledby="hb-cta">
+  <h2 id="hb-cta">Want to see how it is built?</h2>
+  <p class="lead">The technical view shows the architecture, a step-by-step replay, the safety checks in action and the full outcome numbers.</p>
+  <div class="cta" style="justify-content:center;margin-bottom:0">
+    <button class="btn pri" type="button" id="toTech">See the technical view →</button>
+    <a class="btn" href="https://github.com/ldstrapasson/ai-ops-os">View the repo</a>
+  </div>
+</section>
+</div>
+<div id="view-technical" role="tabpanel" aria-labelledby="tab-technical" tabindex="-1">
+
+<section class="hero" id="top" aria-labelledby="h-hero">
+  <p class="eyebrow">One operator + an AI agent team</p>
+  <h1 id="h-hero">An agentic operator, <em>in production.</em></h1>
+  <p class="lead">One person and a 17-seat AI agent team run real operations every day: sourcing and matching, outreach, content and pipeline follow-up. Agents do the volume, deterministic gates keep them safe, and the human makes the decisions. Every run is logged and measured.</p>
+  <div class="cta">
+    <a class="btn pri" href="https://github.com/ldstrapasson/ai-ops-os">View the repo</a>
+    <a class="btn" href="https://github.com/ldstrapasson/ai-ops-os#readme">Read the README</a>
+    <a class="btn" href="#replay">Watch one opportunity flow ▸</a>
+  </div>
+  <div class="kpis" role="list">
+    <div class="kpi" role="listitem"><b data-count="17">17</b><span>agent seats, one orchestrator</span></div>
+    <div class="kpi" role="listitem"><b data-count="2958">2,958</b><span>scheduled runs logged since mid-October</span></div>
+    <div class="kpi" role="listitem"><b data-count="18021">18,021</b><span>decisions in the audit trail</span></div>
+    <div class="kpi" role="listitem"><b data-count="91" data-suffix="%">91%</b><span>resolved by written rules, zero human time</span></div>
+    <div class="kpi" role="listitem"><b data-count="440" data-prefix="~" data-suffix="h">~440h</b><span>manual work removed in ~16 weeks</span><br><small>estimate</small></div>
+  </div>
+</section>
+
+<section id="architecture" aria-labelledby="h-arch">
+  <p class="eyebrow">How the team is wired</p>
+  <h2 id="h-arch">One human, one orchestrator, 16 specialist seats</h2>
+  <p class="lead">Agents never chat freely. They hand off through shared state, and only the orchestrator wakes agents. Select any seat to see its charter, decision rights and KPI.</p>
+  <div class="archwrap">
+    <div class="arch"><p class="hint">Swipe sideways to see every seat →</p><div class="scrollx"><svg id="archsvg" viewBox="0 0 1000 600" role="group" aria-label="Architecture diagram: operator, orchestrator, agent seats by function, shared state"></svg></div>
+      <div class="legend"><span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" class="flow"/></svg> orchestrator wakes a seat</span><span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" class="flow b"/></svg> handoff through shared state</span><span><span class="pill pa">dashed</span> paused or on demand</span></div>
+    </div>
+    <aside class="card detail" id="seatdetail" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section id="replay" aria-labelledby="h-replay">
+  <p class="eyebrow">Follow one opportunity</p>
+  <h2 id="h-replay">From an open role to a classified outcome</h2>
+  <p class="lead">A step-by-step replay of one anonymized record through the talent-matching lane: candidate-to-role matching, the mirror image of a TA screening funnel. The log lines use the real result-code style. Company and role are fictional.</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="stage">
+    <div class="card">
+      <h3 id="stepTitle">Ready</h3>
+      <p id="stepBody" class="note" style="font-size:15px;color:var(--txt)"></p>
+      <div class="rec" id="record"></div>
+      <div style="margin-top:14px"><div class="note">Requirement coverage</div><div class="meter" aria-hidden="true"><i id="cov"></i></div><div class="note" id="covtxt">not computed yet</div></div>
+    </div>
+    <div><div class="term" id="log" role="log" aria-live="polite" aria-label="Run log"></div>
+      <div class="controls">
+        <button class="btn" id="back" type="button">◂ Back</button>
+        <button class="btn pri" id="play" type="button">▶ Play</button>
+        <button class="btn" id="next" type="button">Next ▸</button>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guardrails" aria-labelledby="h-guard">
+  <p class="eyebrow">Guardrails that hold</p>
+  <h2 id="h-guard">The model decides what needs judgment. Code decides what must never be wrong. A human decides what is irreversible.</h2>
+  <p class="lead">Two scenarios you can trigger. Both are behaviours the production system enforces in code.</p>
+  <div class="scen">
+    <div class="card" id="scenA">
+      <h3>A. Platform warning → hard stop</h3>
+      <div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;jobs page · session held by <b>ATS Dig</b></div>
+        <div class="pg">Search results for “Head of Operations, remote”…<div class="banner" role="alert">We noticed unusual activity on your account. Please complete a security check to continue.</div></div></div>
+      <div class="status" id="aStatus"></div>
+      <div class="term" id="aLog" style="min-height:120px" aria-live="polite"></div>
+      <div class="controls"><button class="btn pri" id="aGo" type="button">Inject a platform warning</button><button class="btn" id="aReset" type="button">Reset</button></div>
+    </div>
+    <div class="card" id="scenB">
+      <h3>B. Ambiguous case → PARKED, never guessed</h3>
+      <div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;application form · ExampleCo</div>
+        <div class="pg"><div class="note">Required question</div><b>“Describe your experience with our proprietary partner programme (300 words).”</b><div class="note" style="margin-top:8px">Not in the approved answer bank · no source fact covers it</div></div></div>
+      <div class="status" id="bStatus"></div>
+      <div class="term" id="bLog" style="min-height:120px" aria-live="polite"></div>
+      <div class="controls"><button class="btn pri" id="bGo" type="button">Let the agent try</button><button class="btn" id="bReset" type="button">Reset</button></div>
+    </div>
+  </div>
+  <ul class="glist">
+    <li><b>Human approval</b> on every outbound message; silence is a no.</li>
+    <li><b>Park, never guess:</b> missing data or unknown questions get a reason code.</li>
+    <li><b>Single audited writer,</b> dry-run by default, dedupe by URL or job id.</li>
+    <li><b>Session lock + priority queue</b> for the one shared browser account.</li>
+    <li><b>Daily platform budget</b> and human pace.</li>
+    <li><b>Warning-stop detector</b> (two languages), checked on page chrome only.</li>
+    <li><b>Stop files</b> that refuse every owner until a human reviews.</li>
+    <li><b>Precheck silent exit:</b> nothing new means no tokens spent.</li>
+    <li><b>Usage brake:</b> overhead seats stop before output seats.</li>
+    <li><b>53-check offline verification harness,</b> network blocked in every subprocess (last run 51/53, 2 known failures tracked).</li>
+    <li><b>10 regression test files,</b> one per incident fix.</li>
+    <li><b>Coverage check</b> ≥ 80% and a PDF overflow check before any document leaves.</li>
+    <li><b>Outcome classifier</b> that lists unmatched emails instead of guessing.</li>
+    <li><b>Secrets</b> only in a vault or environment variables; redaction scan before publishing.</li>
+  </ul>
+</section>
+
+<section id="framework" aria-labelledby="h-fw">
+  <p class="eyebrow">Reusable framework</p>
+  <h2 id="h-fw">Discover → Build → Run: how a new function gets an agent seat</h2>
+  <p class="lead">Every seat in the system was specified with the same template, so a functional lead can own it in plain English. Pick a function to preview a seat, and size the wedge with the baseline formula.</p>
+  <div class="phases">
+    <div class="phase"><h3>1 · Discover</h3><span class="note">Find the wedge: one repetitive task, the data reality, one metric already reported.</span></div>
+    <div class="phase"><h3>2 · Build</h3><span class="note">Inside existing tools. Shared components first, the lane's own gates second, dry-run by default, shadow mode.</span></div>
+    <div class="phase"><h3>3 · Run</h3><span class="note">Schedule it. One run-log line per run, one scoreboard line per day, weekly lessons into rules. Scale or shut down by the number.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card tpl" id="tpl" aria-live="polite"></div>
+    <div class="card">
+      <label for="fn">Function</label>
+      <select id="fn"></select>
+      <h3 style="margin-top:18px">Baseline: is the wedge worth it?</h3>
+      <div class="calc">
+        <div><label for="tpm">Tasks per month</label><input id="tpm" type="number" min="0" value="400"></div>
+        <div><label for="mpt">Minutes each</label><input id="mpt" type="number" min="0" value="12"></div>
+      </div>
+      <p class="note" style="margin-top:12px">Annual hours = tasks per month × minutes each × 12 ÷ 60</p>
+      <div class="big" id="hrs" aria-live="polite">960 h / year</div>
+      <p class="note">Measured before a seat is built, re-measured after it runs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes" aria-labelledby="h-out">
+  <p class="eyebrow">Outcomes and honesty</p>
+  <h2 id="h-out">Measured, and killed when the number says so</h2>
+  <p class="lead">All figures as of 14 Dec 2026, computed from the system's own files. Hours are an estimate with stated assumptions.</p>
+  <div class="dash">
+    <div class="card"><h3>Where decisions land</h3><svg id="donut" viewBox="0 0 220 220" role="img" aria-label="91.5% resolved by rules, 1.3% parked for a human, 7.3% advanced past screening"></svg><div class="legend" id="donutLegend"></div></div>
+    <div class="card"><h3>Estimated hours removed</h3><svg id="hoursChart" viewBox="0 0 320 210" role="img" aria-label="Estimated hours removed: screening 275, document tailoring 126, prospect scoring 21, outreach drafts 20; total about 440"></svg><p class="note">Volume × conservative manual minutes ÷ 60. Estimate.</p></div>
+    <div class="card"><h3>Runs by seat, last 30 days</h3><svg id="runsChart" viewBox="0 0 320 245" role="img" aria-label="Logged runs in the last 30 days by seat"></svg><p class="note">605 logged runs across 9 active seats.</p></div>
+  </div>
+  <div class="kpis" style="margin-top:16px">
+    <div class="kpi"><b>5,857</b><span>employer job boards per sourcing run</span></div>
+    <div class="kpi"><b>283</b><span>locked rule files (one source of truth)</span></div>
+    <div class="kpi"><b>12</b><span>departments on the same seat template</span></div>
+    <div class="kpi"><b>668</b><span>lessons-log lines promoted into rules</span></div>
+    <div class="kpi"><b>1.3%</b><span>of decisions needed a human</span></div>
+  </div>
+  <div class="card kill">
+    <div class="big">&lt; 3%</div>
+    <div><h3>The sales lane was shut down by the number</h3><p class="note" style="font-size:15px;color:var(--txt);margin:0">The outreach seat scored 1,273 prospects against an ICP and drafted messages for approval. Its reply rate stayed under 3%, so the lane was paused and its capacity moved to the lane that was producing. Rules and lessons were kept for a restart. Production means stopping what does not move the metric.</p></div>
+  </div>
+</section>
+</div>
+</main>
+<footer>Static demo with anonymized sample data; the real system runs on private infrastructure. · Built by Luccas D. Strapasson · <a href="https://github.com/ldstrapasson/ai-ops-os">github.com/ldstrapasson/ai-ops-os</a></footer>
+<script src="app.js"></script>
+<script src="biz.js"></script>
+</body>
+</html>
