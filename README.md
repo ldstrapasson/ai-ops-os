@@ -19,6 +19,23 @@ Most teams try AI as a pilot: a demo that works once and dies in the rollout. Th
 
 ---
 
+## What changed on 17 December 2026 (plain English)
+
+*For non-technical readers, executives and recruiters. Full technical write-up: [docs/AUDIT_2026-12-17.md](docs/AUDIT_2026-12-17.md).*
+
+The talent-matching lane now runs as **one small team per market**: five specialist agents (UK, Switzerland, Luxembourg, EU-Remote including Malta and Cyprus, and Brazil/LATAM), plus the LinkedIn specialists, all coordinated by one Chief-of-Staff agent. Each specialist knows its own market's rules. I still approve anything irreversible or ambiguous; the agents do the volume.
+
+On the same day I ran a full system audit and acted on it, the way you would audit a real operations team:
+
+- **Stopped paying for idle work.** Scheduled jobs that were redundant, expired or tied to a paused business line were paused or removed.
+- **Moved repetitive work from AI to plain code.** The daily scoreboard, the morning dashboard, the first screening of openings, the document quality check before anything is sent, and the record-keeping now run as ordinary scripts. The AI is kept for judgment, not bookkeeping.
+- **Shorter instructions, fewer mistakes.** Each agent used to read about 81 KB of overlapping (and partly contradictory) rules on every run. It now reads one pocket card of about 2 KB for its market (~97% less). 87 outdated documents were archived.
+- **Fixed two real bugs.** Records from the market teams were waiting in a queue instead of reaching the central log (now 0 waiting, 0 failures), and an old rule was blocking new openings at a company just because a different role there had been handled before. Now only the exact same opening is blocked.
+- **Cleaned house.** About 9 GB of old raw data and leftovers removed, with a backup taken first.
+- **Proof it still works.** The automated test suite went from 52/54 to **54/54 passing**.
+
+---
+
 ## How it works: Discover, Build, Run
 
 Every lane was rolled out the same way. See [docs/DISCOVER_BUILD_RUN.md](docs/DISCOVER_BUILD_RUN.md).
@@ -44,6 +61,7 @@ Every lane was rolled out the same way. See [docs/DISCOVER_BUILD_RUN.md](docs/DI
 | Architecture and the agent roster | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [AGENTS.md](AGENTS.md) |
 | Talent-matching lane end to end | [docs/TALENT_MATCHING.md](docs/TALENT_MATCHING.md) |
 | Metrics and how each number is derived | [docs/METRICS.md](docs/METRICS.md) |
+| Multi-market topology and the 17 Dec 2026 system audit (technical) | [docs/AUDIT_2026-12-17.md](docs/AUDIT_2026-12-17.md) |
 | Code excerpts (Python, each with a self-check) | [snippets/](snippets/) |
 | Operating rules | [sops/](sops/) |
 
